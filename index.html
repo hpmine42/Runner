@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07131f" />
+    <meta
+      name="description"
+      content="Subway Runner — a fast, mobile-first 3D endless runner."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Subway Runner" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>Subway Runner — 3D Endless Runner</title>
+  </head>
+  <body>
+    <main id="app">
+      <div
+        id="scene"
+        aria-label="A scrolling three-track landscape in 3D"
+        data-i18n-aria="sceneLabel"
+      ></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand" aria-label="Subway Runner">
+          <span class="brand-mark" aria-hidden="true">SR</span>
+          <span class="brand-type">SUBWAY<br /><b>RUNNER</b></span>
+        </div>
+        <div class="topbar-actions">
+          <button
+            id="language-toggle"
+            class="language-toggle"
+            type="button"
+            aria-label="Switch language"
+            data-i18n-aria="language"
+          >
+            <span class="lang-option" data-language="de">DE</span>
+            <span class="lang-divider">/</span>
+            <span class="lang-option" data-language="en">EN</span>
+          </button>
+          <div class="status-chip">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-label" data-i18n="ready">READY</span>
+          </div>
+        </div>
+      </header>
+
+      <section
+        id="hud"
+        class="hud"
+        aria-label="Run statistics"
+        data-i18n-aria="runStatistics"
+      >
+        <div id="track-badge" class="track-badge" aria-live="polite">
+          <span class="track-dot" aria-hidden="true"></span>
+          <span id="track-label" data-i18n="trackMeadow">MEADOW</span>
+        </div>
+        <div class="hud-item hud-score">
+          <span data-i18n="score">SCORE</span>
+          <b id="score-label">000000</b>
+        </div>
+        <div class="hud-item">
+          <span data-i18n="coins">COINS</span>
+          <b><i class="coin-dot" aria-hidden="true"></i><span id="coin-label">00</span></b>
+        </div>
+        <div class="hud-item">
+          <span data-i18n="speed">SPEED</span>
+          <b id="speed-label">1.0×</b>
+        </div>
+        <div id="combo-item" class="hud-item hud-combo" hidden>
+          <span data-i18n="combo">COMBO</span>
+          <b id="combo-label">×2</b>
+        </div>
+        <div id="powerup-item" class="hud-item hud-powerup" hidden>
+          <span data-i18n="powerUp">POWER UP</span>
+          <b id="powerup-label">SHIELD</b>
+        </div>
+        <div id="action-feedback" class="action-feedback" aria-live="polite" hidden>
+          <span id="action-feedback-label" data-i18n="running">RUNNING</span>
+        </div>
+      </section>
+
+      <div id="style-toast" class="style-toast" aria-live="polite" hidden>
+        <span data-i18n="style">STYLE</span><b id="style-toast-label">×2</b>
+      </div>
+
+      <section class="hero-copy menu-card" aria-labelledby="hero-title">
+        <div class="menu-topline">
+          <p class="eyebrow" data-i18n="eyebrow">ENDLESS RUNNER</p>
+          <div class="menu-topline-actions">
+            <span class="menu-feature" data-i18n="menuFeature">3 WORLDS · 3 POWER-UPS</span>
+            <button id="profile-button" class="menu-profile-button" type="button" aria-label="Open profile" data-i18n-aria="profile">
+              <span data-i18n="levelShort">LV</span> <b id="menu-level">1</b>
+            </button>
+          </div>
+        </div>
+        <h1 id="hero-title">
+          <span class="title-line" data-i18n="heroTitleLine1">SUBWAY</span><br />
+          <span class="accent" data-i18n="heroTitleLine2">RUNNER</span>
+        </h1>
+        <p class="hero-description">
+          <span data-i18n="heroDescriptionLine1">Swipe or use the arrow keys.</span><br />
+          <span data-i18n="heroDescriptionLine2">Jump, dive-roll and roll your way forward.</span>
+        </p>
+        <div class="menu-control-row" aria-label="Controls" data-i18n-aria="controls">
+          <span class="menu-control"><b>↔</b><span data-i18n="switch">SWITCH</span></span>
+          <span class="menu-control"><b>↑</b><span data-i18n="jump">JUMP</span></span>
+          <span class="menu-control"><b>↓</b><span data-i18n="roll">ROLL</span></span>
+        </div>
+        <div class="menu-track-preview" aria-label="Track worlds" data-i18n-aria="trackWorlds">
+          <span class="menu-track-chip" data-theme="meadow"><i></i><span data-i18n="trackMeadow">MEADOW</span></span>
+          <span class="menu-track-chip" data-theme="neon"><i></i><span data-i18n="trackNeon">NEON NIGHTS</span></span>
+          <span class="menu-track-chip" data-theme="candy"><i></i><span data-i18n="trackCandy">CANDY CANYON</span></span>
+        </div>
+        <div class="menu-actions">
+          <button id="start-button" class="start-button" type="button">
+            <span data-i18n="start">START RUN</span><span aria-hidden="true">→</span>
+          </button>
+          <button id="how-to-button" class="menu-secondary" type="button" data-i18n="howToPlay">
+            HOW TO PLAY
+          </button>
+        </div>
+        <p class="highscore-line">
+          <span data-i18n="highscore">HIGHSCORE</span>
+          <b id="highscore-label">000000</b>
+          <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle sound" data-i18n-aria="sound">
+            SOUND ON
+          </button>
+        </p>
+      </section>
+
+      <div
+        class="control-hint"
+        aria-label="Swipe or use the arrow keys to control the runner"
+        data-i18n-aria="controls"
+      >
+        <span class="control-item"><b>← →</b><span class="control-label" data-i18n="switch">SWITCH</span></span>
+        <span class="control-item"><b>↑</b><span class="control-label" data-i18n="jump">JUMP</span></span>
+        <span class="control-item"><b>↓</b><span class="control-label" data-i18n="roll">ROLL</span></span>
+      </div>
+
+      <aside
+        class="world-legend player-panel"
+        aria-label="Player status"
+        data-i18n-aria="playerStatus"
+      >
+        <span>01</span>
+        <div>
+          <b id="lane-label" data-i18n="centerTrack">CENTER TRACK</b>
+          <small id="action-label" data-i18n="running">RUNNING</small>
+        </div>
+      </aside>
+
+      <footer class="bottom-bar">
+        <div class="scroll-indicator">
+          <span class="scroll-line" aria-hidden="true"></span>
+          <span data-i18n="scrollingWorld">SCROLLING WORLD</span>
+        </div>
+        <div class="tech-label">THREE.JS / WEBGL2</div>
+      </footer>
+
+      <div
+        id="profile-panel"
+        class="how-to profile-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-title"
+        hidden
+      >
+        <div class="how-to-card profile-card">
+          <div class="how-to-header">
+            <div>
+              <p class="eyebrow" data-i18n="profileEyebrow">PLAYER PROFILE</p>
+              <h2 id="profile-title" data-i18n="profileTitle">Your runner journey</h2>
+            </div>
+            <button id="profile-close" class="icon-button" type="button" data-i18n-aria="close" aria-label="Close">×</button>
+          </div>
+          <div class="profile-summary">
+            <div class="level-orb"><small data-i18n="levelShort">LV</small><b id="profile-level">1</b></div>
+            <div class="profile-xp">
+              <div class="profile-xp-top"><span data-i18n="level">LEVEL</span><span id="profile-xp-label">0 / 250 XP</span></div>
+              <div class="xp-track"><i id="profile-xp-fill"></i></div>
+            </div>
+            <div class="profile-bank"><i class="coin-dot" aria-hidden="true"></i><b id="profile-coins">0</b><span data-i18n="coins">COINS</span></div>
+          </div>
+          <div class="daily-card">
+            <div class="daily-card-head"><span data-i18n="dailyChallenge">DAILY CHALLENGE</span><b id="daily-reward-label">+50</b></div>
+            <p id="daily-label">COLLECT 25 COINS</p>
+            <div class="daily-track"><i id="daily-progress-fill"></i></div>
+            <div class="daily-meta"><span id="daily-progress-label">0 / 25</span><span id="daily-status" data-i18n="dailyActive">ACTIVE</span></div>
+          </div>
+          <div class="profile-stats">
+            <div><span data-i18n="runs">RUNS</span><b id="profile-runs">0</b></div>
+            <div><span data-i18n="bestStyle">BEST STYLE</span><b id="profile-best-style">0</b></div>
+          </div>
+          <h3 class="skin-title" data-i18n="chooseSkin">CHOOSE YOUR RUNNER</h3>
+          <div id="skin-options" class="skin-options" aria-label="Runner skins" data-i18n-aria="skinOptions"></div>
+          <button id="profile-done" class="start-button" type="button" data-i18n="gotIt">GOT IT</button>
+        </div>
+      </div>
+
+      <div
+        id="how-to"
+        class="how-to"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="how-to-title"
+        hidden
+      >
+        <div class="how-to-card">
+          <div class="how-to-header">
+            <div>
+              <p class="eyebrow" data-i18n="howToEyebrow">PLAYER GUIDE</p>
+              <h2 id="how-to-title" data-i18n="howToTitle">Roll with style.</h2>
+            </div>
+            <button id="how-to-close" class="icon-button" type="button" data-i18n-aria="close" aria-label="Close">
+              ×
+            </button>
+          </div>
+          <div class="how-to-controls">
+            <span><b>↔</b><span data-i18n="switch">SWITCH</span></span>
+            <span><b>↑</b><span data-i18n="jump">JUMP</span></span>
+            <span><b>↓</b><span data-i18n="roll">ROLL</span></span>
+          </div>
+          <div class="powerup-guide">
+            <article class="powerup-guide-item shield">
+              <span class="powerup-icon" aria-hidden="true">S</span>
+              <div><b data-i18n="shieldPower">SHIELD</b><p data-i18n="shieldDescription">Absorbs one crash. Keep rolling.</p></div>
+            </article>
+            <article class="powerup-guide-item magnet">
+              <span class="powerup-icon" aria-hidden="true">M</span>
+              <div><b data-i18n="magnetPower">MAGNET</b><p data-i18n="magnetDescription">Pulls nearby coins into your lane.</p></div>
+            </article>
+            <article class="powerup-guide-item boost">
+              <span class="powerup-icon" aria-hidden="true">B</span>
+              <div><b data-i18n="boostPower">BOOST</b><p data-i18n="boostDescription">A short burst of extra speed and style.</p></div>
+            </article>
+          </div>
+          <p class="how-to-tip" data-i18n="airRollTip">Jump → roll in midair → jump again. Chain it for style.</p>
+          <button id="how-to-done" class="start-button" type="button" data-i18n="gotIt">GOT IT</button>
+        </div>
+      </div>
+
+      <div
+        id="game-over"
+        class="game-over"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="game-over-title"
+        hidden
+      >
+        <div class="game-over-card">
+          <p class="eyebrow" data-i18n="runEnded">RUN ENDED</p>
+          <h2 id="game-over-title">
+            <span data-i18n="gameOverTitleLine1">Next time,</span><br />
+            <span class="accent" data-i18n="gameOverTitleLine2">go further.</span>
+          </h2>
+          <div class="result-stats">
+            <div><span data-i18n="score">SCORE</span><b id="final-score">000000</b></div>
+            <div><span data-i18n="coins">COINS</span><b id="final-coins">00</b></div>
+            <div><span data-i18n="highscore">HIGHSCORE</span><b id="final-highscore">000000</b></div>
+            <div><span data-i18n="style">STYLE</span><b id="final-style">0</b></div>
+          </div>
+          <p id="run-reward" class="run-reward" hidden></p>
+          <p id="new-highscore" class="new-highscore" data-i18n="newHighscore" hidden>
+            NEW HIGHSCORE
+          </p>
+          <button id="restart-button" class="start-button" type="button">
+            <span data-i18n="restart">RUN AGAIN</span><span aria-hidden="true">→</span>
+          </button>
+          <button id="game-over-profile-button" class="menu-secondary game-over-profile-button" type="button" data-i18n="profileShort">
+            PROFILE
+          </button>
+          <p class="game-over-hint" data-i18n="gameOverHint">
+            Swipe or use the arrow keys to control
+          </p>
+        </div>
+      </div>
+
+      <div id="loading" class="loading" role="status" aria-live="polite">
+        <div class="loader" aria-hidden="true"></div>
+        <span data-i18n="loading">BUILDING YOUR WORLD</span>
+      </div>
+
+      <div id="error" class="error-panel" role="alert" hidden>
+        <p class="eyebrow" data-i18n="errorEyebrow">WEBGL UNAVAILABLE</p>
+        <h2 data-i18n="errorTitle">The world could not start.</h2>
+        <p id="error-message" data-i18n="errorMessage">
+          Please enable WebGL2 and reload the page.
+        </p>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
